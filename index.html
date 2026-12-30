@@ -1,0 +1,204 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoxha Byrek & Pizza Menu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hoxha Byrek & Pizza, Zall Herr: byrek, pica, sanduiçe, hamburger, hot-dog dhe akullore në rrugën për në Bovillë.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow takeaway-card column, sticky section chips, name + price rows (lake teal for place, oven crust for prices) */
+:root {
+  --bg: #f5f7f3; --fg: #1b2726; --muted: #5a6966; --line: #d9e1dc;
+  --lake: #0e6b66; --crust: #9e5414; --chip: #e5edea; --card: #ffffff;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1716; --fg: #e5edeb; --muted: #9aaaa6; --line: #263533;
+    --lake: #54c2b8; --crust: #e49c58; --chip: #1c2b29; --card: #152120; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1716; --fg: #e5edeb; --muted: #9aaaa6; --line: #263533;
+  --lake: #54c2b8; --crust: #e49c58; --chip: #1c2b29; --card: #152120; color-scheme: dark;
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 40rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header .wrap { padding-block: 2.5rem 1.25rem; }
+.place { font: 600 .75rem/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--lake); margin: 0; }
+h1 { font: 800 clamp(2.75rem, 12vw, 4rem)/1 var(--display); letter-spacing: -.02em; margin: .5rem 0 .75rem; }
+.tagline { color: var(--muted); margin: 0; max-width: 34rem; text-wrap: pretty; }
+.lang { display: inline-flex; gap: 2px; padding: 3px; margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 999px; }
+.lang button { font: 500 .875rem/1 var(--body); border: 0; border-radius: 999px; background: transparent; color: var(--muted); padding: .5rem .9rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { overflow-x: auto; scrollbar-width: none; }
+nav .wrap::-webkit-scrollbar { display: none; }
+nav ul { display: flex; gap: .5rem; list-style: none; margin: 0; padding: .65rem 0; white-space: nowrap; }
+nav a { display: block; padding: .45rem .9rem; border-radius: 999px; background: var(--chip); color: var(--fg); text-decoration: none; font-weight: 500; font-size: .9rem; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lake); outline-offset: 2px; }
+
+main .wrap { padding-block: .5rem 2rem; }
+section { padding-top: 2.25rem; scroll-margin-top: 3.75rem; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--fg); }
+.head > div { min-width: 0; }
+h2 { font: 700 1.75rem/1.1 var(--display); margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: .3rem 0 0; font-size: .95rem; }
+.p { min-width: 4rem; text-align: right; }
+.prices.two { display: grid; grid-template-columns: auto auto; column-gap: .5rem; row-gap: .15rem; align-items: baseline; }
+.sz { font-size: .75rem; font-weight: 500; color: var(--muted); text-align: right; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1.5rem; }
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { display: grid; align-content: start; gap: .2rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; }
+.tile b { font: 700 1.05rem/1.2 var(--display); }
+.tile span { font-size: .875rem; font-weight: 600; color: var(--crust); }
+.tile:hover { border-color: var(--lake); }
+
+.item { display: flex; justify-content: space-between; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.item > div:first-child { min-width: 0; }
+.name { font-weight: 600; margin: 0; }
+.ing { color: var(--muted); font-size: .875rem; margin: .15rem 0 0; }
+.prices { display: flex; flex-shrink: 0; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--crust); white-space: nowrap; }
+.p.na { color: var(--muted); font-weight: 400; }
+
+.flavours { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1rem 0 .25rem; padding: 0; }
+.flavours li { padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
+
+footer .wrap { padding-block: 1.5rem 3rem; color: var(--muted); font-size: .9rem; display: grid; gap: .5rem; }
+footer p { margin: 0; }
+footer a { color: var(--lake); font-weight: 600; }
+</style>
+
+<header>
+  <div class="wrap">
+    <p class="place" id="place"></p>
+    <h1>Hoxha Byrek &amp; Pizza</h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="lang" role="group" aria-label="Gjuha / Language">
+      <button type="button" id="btn-sq" data-lang="sq">Shqip</button>
+      <button type="button" id="btn-en" data-lang="en">English</button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</header>
+<nav aria-label="Menu"><div class="wrap"><ul id="nav"></ul></div></nav>
+<main><div class="wrap" id="menu"></div></main>
+<footer>
+  <div class="wrap">
+    <p id="note"></p>
+    <p id="foot"></p>
+    <p>Zall Herr, Tiranë · 9RWH+WVW · <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=41.3973716,19.8297054" target="_blank" rel="noopener"></a> · <a id="review" href="https://search.google.com/local/writereview?placeid=ChIJxbGSKYgzUBMRdCbvQyqJLyQ" target="_blank" rel="noopener"></a></p>
+  </div>
+</footer>
+
+<script>
+const T = {
+  sq: { place: "Zall Herr · rruga për në Bovillë", tagline: "Byrek, pica, sanduiçe, hamburger dhe akullore. Merreni me vete për ecjen ose piknikun te liqeni, ose uluni në tarracë.", note: "Çmimet janë në lekë (L).", foot: "Kemi edhe ujë, pije dhe ushqimore për rrugën.", map: "Hap në Google Maps", review: "Na lini një vlerësim", reg: "Normale", fam: "Familjare", flav: "Shijet", from: "nga" },
+  en: { place: "Zall Herr · on the road to Lake Bovilla", tagline: "Byrek, pizza, sandwiches, burgers and ice cream. Take food to go for your hike or a picnic at the lake, or sit on our terrace.", note: "Prices are in Albanian lek (L).", foot: "We also sell water, drinks and groceries for the trip.", map: "Open in Google Maps", review: "Leave us a review", reg: "Regular", fam: "Family", flav: "Flavours", from: "from" }
+};
+
+// Ingredients are written once in Albanian; English is looked up here.
+const ING = {
+  "salcë": "tomato sauce", "djathë pice": "mozzarella", "sallam": "salami", "proshutë": "ham",
+  "kërpudhë": "mushrooms", "ullinj": "olives", "speca": "peppers", "domate": "tomato", "ton": "tuna",
+  "suxhuk": "sujuk sausage", "suxhuk kosove": "Kosovo sujuk", "pana": "cream", "gouda": "gouda",
+  "djathë i bardhë": "white cheese", "gorgonzola": "gorgonzola", "majonez": "mayonnaise",
+  "kastravec": "cucumber", "patate": "fries", "sallatë jeshile": "lettuce", "salcë kosi": "yogurt sauce",
+  "fileto pule": "chicken fillet", "qofte viçi": "beef patty", "salçiçe pule": "chicken sausage",
+  "salca të ndryshme": "choice of sauces"
+};
+
+// p: one price, [normale, familjare], or null while the price is still missing.
+const MENU = [
+  { id: "byrek", sq: "Byrek", en: "Byrek", sub: { sq: "Në formë trekëndëshi", en: "Triangle-shaped Albanian filo pie" }, items: [
+    { sq: "Byrek me gjizë", en: "Curd cheese (gjizë) byrek", p: 40 },
+    { sq: "Byrek me spinaq", en: "Spinach byrek", p: 40 },
+    { sq: "Byrek me qepë e domate", en: "Onion & tomato byrek", p: 40 }
+  ]},
+  { id: "pica", sq: "Pica", en: "Pizza", items: [
+    { sq: "Margarita", en: "Margherita", i: ["salcë", "djathë pice"], p: [350, 550] },
+    { sq: "Sallam", en: "Salami", i: ["salcë", "sallam", "djathë pice"], p: [400, 650] },
+    { sq: "Proshutë", en: "Ham", i: ["salcë", "proshutë", "djathë pice"], p: [400, 750] },
+    { sq: "Proshutë-Sallam", en: "Ham & salami", i: ["salcë", "proshutë", "sallam", "djathë pice"], p: [400, 750] },
+    { sq: "Proshutë-Kërpudhë", en: "Ham & mushroom", i: ["salcë", "proshutë", "kërpudhë", "djathë pice"], p: [450, 750] },
+    { sq: "Kërpudhë", en: "Mushroom", i: ["salcë", "kërpudhë", "djathë pice"], p: [400, 700] },
+    { sq: "Kapricoza", en: "Capricciosa", i: ["salcë", "sallam", "djathë pice", "kërpudhë", "ullinj", "speca"], p: [450, 750] },
+    { sq: "Vegjetariane", en: "Vegetarian", i: ["salcë", "djathë pice", "kërpudhë", "ullinj", "speca", "domate"], p: [450, 750] },
+    { sq: "Ton", en: "Tuna", i: ["salcë", "ton", "djathë pice", "ullinj"], p: [450, 750] },
+    { sq: "Ton-Kërpudhë", en: "Tuna & mushroom", i: ["salcë", "djathë pice", "ton", "kërpudhë"], p: [500, 850] },
+    { sq: "4 Stinët", en: "Four seasons", i: ["salcë", "proshutë", "sallam", "kërpudhë", "ton", "djathë pice"], p: [450, 750] },
+    { sq: "Pikante", en: "Spicy", i: ["salcë", "suxhuk", "ullinj", "speca", "djathë pice"], p: [450, 750] },
+    { sq: "La Crema", en: "La Crema", i: ["pana", "sallam", "djathë pice", "kërpudhë", "suxhuk"], p: [550, 850] },
+    { sq: "4 Djathrat", en: "Four cheeses", i: ["salcë", "djathë pice", "gouda", "djathë i bardhë", "gorgonzola"], p: [450, 750] },
+    { sq: "Mix", en: "Mix", i: ["salcë", "sallam", "djathë pice", "kërpudhë", "ullinj", "ton", "speca", "domate"], p: [550, 900] }
+  ]},
+  { id: "sanduic", sq: "Sanduiç", en: "Sandwiches", sub: { sq: "Me brumë pice", en: "Made with our pizza dough" }, items: [
+    { sq: "Sanduiç Fshati", en: "Village", i: ["majonez", "domate", "speca", "kastravec", "ullinj", "djathë i bardhë"], p: 170 },
+    { sq: "Sanduiç Normale", en: "Classic", i: ["majonez", "djathë pice", "sallam", "domate", "kastravec", "ullinj"], p: 170 },
+    { sq: "Sanduiç Vegjetarian", en: "Vegetarian", i: ["majonez", "djathë pice", "ullinj", "kërpudhë", "speca", "domate"], p: 170 },
+    { sq: "Sanduiç Proshutë-Kërpudhë", en: "Ham & mushroom", i: ["majonez", "djathë pice", "proshutë", "kërpudhë"], p: 200 },
+    { sq: "Sanduiç Pikant", en: "Spicy", i: ["majonez", "djathë pice", "suxhuk kosove", "speca", "ullinj"], p: 200 },
+    { sq: "Sanduiç Ton", en: "Tuna", i: ["majonez", "djathë pice", "ton", "ullinj"], p: 200 },
+    { sq: "Sanduiç 4 Djathrat", en: "Four cheeses", i: ["majonez", "djathë pice", "gouda", "djathë i bardhë", "gorgonzola"], p: 200 },
+    { sq: "Sanduiç Ton-Kërpudhë", en: "Tuna & mushroom", i: ["majonez", "djathë pice", "ton", "kërpudhë"], p: 220 },
+    { sq: "Sanduiç La Crema", en: "La Crema", i: ["majonez", "djathë pice", "sallam", "suxhuk kosove", "kërpudhë"], p: 230 },
+    { sq: "Sanduiç Mix", en: "Mix", i: ["majonez", "sallam", "ullinj", "kërpudhë", "domate", "speca", "ton", "djathë pice"], p: 230 },
+    { sq: "Sanduiç sipas dëshirës", en: "Build your own", p: 230 }
+  ]},
+  { id: "kalcone", sq: "Kalcone", en: "Calzone", items: [
+    { sq: "Kalcone normale", en: "Calzone, regular", p: 300 },
+    { sq: "Kalcone ekstra", en: "Calzone, extra", p: 350 }
+  ]},
+  { id: "burger", sq: "Hamburger & Hot-dog", en: "Burgers & hot dogs", items: [
+    { sq: "Hamburger me fileto pule", en: "Chicken burger", i: ["fileto pule", "patate", "domate", "kastravec", "sallatë jeshile", "salcë kosi"], p: 100 },
+    { sq: "Hamburger me qofte viçi", en: "Beef burger", i: ["qofte viçi", "patate", "domate", "kastravec", "sallatë jeshile", "salcë kosi"], p: 100 },
+    { sq: "Hot-dog", en: "Hot dog", i: ["salçiçe pule", "patate", "salca të ndryshme"], p: 100 }
+  ]},
+  { id: "akullore", sq: "Akullore", en: "Ice cream", sub: { sq: "Me qumësht bio lope nga prodhues vendas", en: "Made with organic cow's milk from local farms" },
+    flavours: [["Vanilje", "Vanilla"], ["Çokollatë", "Chocolate"], ["Kakao", "Cocoa"], ["Jogurt", "Yogurt"], ["Luleshtrydhe", "Strawberry"]],
+    items: [{ sq: "Akullore, kupa", en: "Ice cream, cup", p: 30 }]
+  }
+];
+
+const price = v => v == null ? '<span class="p na">—</span>' : `<span class="p">${v} L</span>`;
+
+function render(lang) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  for (const k of ["place", "tagline", "note", "foot", "map", "review"]) document.getElementById(k).textContent = t[k];
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.getElementById("nav").innerHTML = MENU.map(s => `<li><a href="#${s.id}">${s[lang]}</a></li>`).join("");
+  const low = s => Math.min(...s.items.map(it => Array.isArray(it.p) ? it.p[0] : it.p).filter(v => v != null));
+  document.getElementById("tiles").innerHTML = MENU.map(s => `<a class="tile" href="#${s.id}"><b>${s[lang]}</b>${isFinite(low(s)) ? `<span>${t.from} ${low(s)} L</span>` : ""}</a>`).join("");
+  document.getElementById("menu").innerHTML = MENU.map(s => `
+    <section id="${s.id}" aria-labelledby="h-${s.id}">
+      <div class="head">
+        <div><h2 id="h-${s.id}">${s[lang]}</h2>${s.sub ? `<p class="sub">${s.sub[lang]}</p>` : ""}</div>
+      </div>
+      ${s.flavours ? `<ul class="flavours" aria-label="${t.flav}">${s.flavours.map(f => `<li>${lang === "sq" ? f[0] : f[1]}</li>`).join("")}</ul>` : ""}
+      ${s.items.map(it => `
+        <div class="item">
+          <div>
+            <p class="name">${it[lang]}</p>
+            ${it.i ? `<p class="ing">${it.i.map(x => lang === "sq" ? x : (ING[x] || x)).join(", ")}</p>` : ""}
+          </div>
+          ${Array.isArray(it.p)
+            ? `<div class="prices two"><span class="sz">${t.reg}</span>${price(it.p[0])}<span class="sz">${t.fam}</span>${price(it.p[1])}</div>`
+            : `<div class="prices">${price(it.p)}</div>`}
+        </div>`).join("")}
+    </section>`).join("");
+}
+
+const fromHash = location.hash.slice(1);
+let lang = T[fromHash] ? fromHash : ((navigator.language || "").toLowerCase().startsWith("sq") ? "sq" : "en");
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => render(lang = b.dataset.lang)));
+render(lang);
+</script>
