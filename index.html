@@ -64,8 +64,8 @@ h2 { font: 700 1.75rem/1.1 var(--display); margin: 0; text-wrap: balance; }
 
 .item { display: flex; align-items: flex-start; gap: .75rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
 .item .txt { flex: 1; min-width: 0; }
-.ic { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--chip); }
-.ic svg { width: 1.9rem; height: 1.9rem; }
+.ic { flex: none; width: 3rem; height: 3rem; border-radius: 50%; overflow: hidden; background: var(--chip); }
+.ic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .name { font-weight: 600; margin: 0; }
 .ing { color: var(--muted); font-size: .875rem; margin: .15rem 0 0; }
 .prices { display: flex; flex-shrink: 0; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--crust); white-space: nowrap; }
@@ -101,8 +101,8 @@ footer a { color: var(--lake); font-weight: 600; }
   .pm-feature { background: #edf4f2; border-radius: 1.5mm; padding: 0 2.5mm 1.2mm; }
   .pm-feature h2 { border-bottom-color: #b9d3cd; }
   .pm-it { display: flex; align-items: flex-start; gap: 2.5mm; padding: .85mm 0; break-inside: avoid; }
-  .pm-ic { flex: none; width: 9mm; height: 9mm; }
-  .pm-ic svg { display: block; width: 100%; height: 100%; }
+  .pm-ic { flex: none; width: 10mm; height: 10mm; border-radius: 50%; overflow: hidden; }
+  .pm-ic img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .pm-body { flex: 1; min-width: 0; }
   .pm-row { display: flex; align-items: baseline; gap: 1.5mm; }
   .pm-n { font-weight: 600; min-width: 0; }
@@ -138,6 +138,7 @@ footer a { color: var(--lake); font-weight: 600; }
   <div class="wrap">
     <p id="note"></p>
     <p id="foot"></p>
+    <p id="photos"></p>
     <p>Zall Herr, Tiranë · 9RWH+WVW · <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=41.3973716,19.8297054" target="_blank" rel="noopener"></a> · <a id="review" href="https://search.google.com/local/writereview?placeid=ChIJxbGSKYgzUBMRdCbvQyqJLyQ" target="_blank" rel="noopener"></a></p>
   </div>
 </footer>
@@ -146,8 +147,8 @@ footer a { color: var(--lake); font-weight: 600; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const T = {
-  sq: { place: "Zall Herr · rruga për në Bovillë", tagline: "Byrek, pica, hamburger, hot-dog dhe akullore. Merreni me vete për ecjen ose piknikun te liqeni, ose uluni në tarracë.", note: "Çmimet janë në lekë (L).", foot: "Kemi edhe ujë, pije dhe ushqimore për rrugën.", map: "Hap në Google Maps", review: "Na lini një vlerësim", reg: "Normale", fam: "Familjare", flav: "Shijet", from: "nga" },
-  en: { place: "Zall Herr · on the road to Lake Bovilla", tagline: "Byrek, pizza, burgers, hot dogs and ice cream. Take food to go for your hike or a picnic at the lake, or sit on our terrace.", note: "Prices are in Albanian lek (L).", foot: "We also sell water, drinks and groceries for the trip.", map: "Open in Google Maps", review: "Leave us a review", reg: "Regular", fam: "Family", flav: "Flavours", from: "from" }
+  sq: { place: "Zall Herr · rruga për në Bovillë", tagline: "Byrek, pica, hamburger, hot-dog dhe akullore. Merreni me vete për ecjen ose piknikun te liqeni, ose uluni në tarracë.", note: "Çmimet janë në lekë (L).", foot: "Kemi edhe ujë, pije dhe ushqimore për rrugën.", map: "Hap në Google Maps", review: "Na lini një vlerësim", reg: "Normale", fam: "Familjare", flav: "Shijet", from: "nga", photos: "Fotot janë ilustruese (Pexels)." },
+  en: { place: "Zall Herr · on the road to Lake Bovilla", tagline: "Byrek, pizza, burgers, hot dogs and ice cream. Take food to go for your hike or a picnic at the lake, or sit on our terrace.", note: "Prices are in Albanian lek (L).", foot: "We also sell water, drinks and groceries for the trip.", map: "Open in Google Maps", review: "Leave us a review", reg: "Regular", fam: "Family", flav: "Flavours", from: "from", photos: "Photos are illustrative (Pexels)." }
 };
 
 // Ingredients are written once in Albanian; English is looked up here.
@@ -198,47 +199,26 @@ const MENU = [
 
 const price = v => v == null ? '<span class="p na">—</span>' : `<span class="p">${v} L</span>`;
 
-// Small drawn icons; a pizza's dots come from its own toppings, a byrek's stripe from its filling.
-const TOP = { "sallam": "#c43b2c", "proshutë": "#eba3a0", "kërpudhë": "#a89482", "ullinj": "#2b2b2b", "speca": "#3f9d43", "domate": "#e2462f", "ton": "#93a3ad", "suxhuk": "#7c2a1d", "gouda": "#f7d26a", "djathë i bardhë": "#fbf8ee", "gorgonzola": "#cfd6b8" };
-const DOTS = [[12, 11], [20, 11], [16, 15], [12.5, 18], [19.5, 18], [16, 23]];
-const BUN = "#e2a447";
-function icon(s, it) {
-  let g;
-  if (s.id === "pica") {
-    const tops = it.i.filter(x => TOP[x]);
-    g = `<path d="M5 9 L16 29 L27 9 Z" fill="${it.i.includes("pana") ? "#f6e7b8" : "#f1c24f"}"/>
-      <path d="M4 8.5 Q16 2.5 28 8.5 L27 10.8 Q16 5 5 10.8 Z" fill="#c9853a"/>
-      ${tops.length ? DOTS.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${TOP[tops[k % tops.length]]}"/>`).join("") : ""}`;
-  } else if (s.id === "byrek") {
-    const fill = /spinaq/.test(it.sq) ? "#4f8f3a" : /qepë/.test(it.sq) ? "#d9502f" : "#fbf6e6";
-    g = `<path d="M4 25 L16 6 L28 25 Z" fill="#e8b25a" stroke="#b07020" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M8.6 19.5 H23.4 M11.9 14 H20.1" stroke="#c48a34" stroke-width="1"/>
-      <rect x="7.5" y="21.8" width="17" height="2.2" rx="1.1" fill="${fill}"/>`;
-  } else if (/hot/i.test(it.sq)) {
-    g = `<rect x="3" y="12.5" width="26" height="9" rx="4.5" fill="${BUN}"/>
-      <rect x="2" y="14" width="28" height="5" rx="2.5" fill="#d9774e"/>
-      <path d="M6 16.5 l2.5 -1.4 l2.5 1.4 l2.5 -1.4 l2.5 1.4 l2.5 -1.4 l2.5 1.4 l2.5 -1.4 l2.5 1.4" stroke="#f4c430" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
-      <path d="M4 19 H28 Q28 23.5 24 23.5 H8 Q4 23.5 4 19 Z" fill="#d6963c"/>`;
-  } else if (s.id === "burger") {
-    const patty = it.i.includes("qofte viçi") ? "#6a3a22" : "#d79a4e";
-    g = `<path d="M6 15 Q6 6 16 6 Q26 6 26 15 Z" fill="${BUN}"/>
-      <circle cx="12" cy="10" r=".8" fill="#fff3d6"/><circle cx="17" cy="8.8" r=".8" fill="#fff3d6"/><circle cx="21" cy="11" r=".8" fill="#fff3d6"/>
-      <path d="M5.5 16.3 q2.6 -1.8 5.2 0 t5.2 0 t5.2 0 t5.2 0" stroke="#4caf50" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <rect x="6" y="17.4" width="20" height="1.8" fill="#e2462f"/>
-      <rect x="5.5" y="19.2" width="21" height="3.6" rx="1.8" fill="${patty}"/>
-      <path d="M6 23 H26 V24.5 Q26 27 23.5 27 H8.5 Q6 27 6 24.5 Z" fill="${BUN}"/>`;
-  } else {
-    g = `<circle cx="12" cy="12.5" r="4.6" fill="#f5e9c8"/><circle cx="20" cy="12.5" r="4.6" fill="#f08aa4"/><circle cx="16" cy="8.5" r="4.6" fill="#6b3e26"/>
-      <path d="M7 15 H25 L22.5 27 H9.5 Z" fill="#0e6b66"/>
-      <rect x="6" y="14" width="20" height="2.4" rx="1.2" fill="#13857e"/>`;
-  }
-  return `<svg viewBox="0 0 32 32" aria-hidden="true">${g}</svg>`;
+// Illustrative stock photos from Pexels, one per kind of product.
+function photo(s, it) {
+  if (s.id === "byrek") return "byrek";
+  if (s.id === "pica") return it.i.some(x => ["sallam", "proshutë", "suxhuk"].includes(x)) ? "pica-sallam"
+    : it.i.some(x => ["kërpudhë", "speca", "ullinj", "ton"].includes(x)) ? "pica-kerpudhe" : "pica-margarita";
+  if (/hot/i.test(it.sq)) return "hot-dog";
+  if (s.id === "burger") return it.i.includes("qofte viçi") ? "burger-vici" : "burger-pule";
+  return "akullore";
 }
+// Zoom into the burger where the photo's subject is off-centre.
+const FOCUS = { "burger-pule": "82% 50%", "burger-vici": "55% 28%" };
+const img = (s, it) => {
+  const f = photo(s, it);
+  return `<img src="img/${f}.jpg" alt=""${FOCUS[f] ? ` style="transform: scale(1.7); transform-origin: ${FOCUS[f]}"` : ""}>`;
+};
 
 function render(lang) {
   const t = T[lang];
   document.documentElement.lang = lang;
-  for (const k of ["place", "tagline", "note", "foot", "map", "review"]) document.getElementById(k).textContent = t[k];
+  for (const k of ["place", "tagline", "note", "foot", "map", "review", "photos"]) document.getElementById(k).textContent = t[k];
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   document.getElementById("nav").innerHTML = MENU.map(s => `<li><a href="#${s.id}">${s[lang]}</a></li>`).join("");
   const low = s => Math.min(...s.items.map(it => Array.isArray(it.p) ? it.p[0] : it.p).filter(v => v != null));
@@ -251,7 +231,7 @@ function render(lang) {
       ${s.flavours ? `<ul class="flavours" aria-label="${t.flav}">${s.flavours.map(f => `<li>${lang === "sq" ? f[0] : f[1]}</li>`).join("")}</ul>` : ""}
       ${s.items.map(it => `
         <div class="item">
-          <span class="ic">${icon(s, it)}</span>
+          <span class="ic">${img(s, it)}</span>
           <div class="txt">
             <p class="name">${it[lang]}</p>
             ${it.i ? `<p class="ing">${it.i.map(x => lang === "sq" ? x : (ING[x] || x)).join(", ")}</p>` : ""}
@@ -287,7 +267,7 @@ document.getElementById("print").innerHTML = `
       ${s.flavours ? `<div class="pm-flav">${s.flavours.map(f => `<span>${f[0]} <i>/ ${f[1]}</i></span>`).join("")}</div>` : ""}
       ${s.items.map(it => `
         <div class="pm-it">
-          <span class="pm-ic">${icon(s, it)}</span>
+          <span class="pm-ic">${img(s, it)}</span>
           <div class="pm-body">
             <div class="pm-row"><span class="pm-n">${it.sq}${same(it.sq, it.en) ? "" : ` <i>/ ${it.en}</i>`}</span><span class="pm-dots"></span><span class="pm-p">${pprice(it.p)}</span></div>
             ${it.i ? `<div class="pm-i">${it.i.join(", ")} <i>/ ${it.i.map(x => ING[x] || x).join(", ")}</i></div>` : ""}
@@ -297,7 +277,7 @@ document.getElementById("print").innerHTML = `
   </div>
   <div class="pm-foot">
     <div>
-      <p><b>Çmimet në lekë (L)</b> <i>/ Prices in Albanian lek (L)</i></p>
+      <p><b>Çmimet në lekë (L)</b> <i>/ Prices in Albanian lek (L)</i> · Fotot janë ilustruese <i>/ Photos are illustrative</i></p>
       <p>Menuja online <i>/ Online menu</i>: emiljanohoxha.github.io/hoxha-byrek-pizza</p>
     </div>
     <div class="pm-qr"><div id="pm-qr"></div><p><b>Na lini një vlerësim</b><br><i>Review us on Google</i></p></div>
