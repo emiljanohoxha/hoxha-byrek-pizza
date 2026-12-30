@@ -75,6 +75,29 @@ h2 { font: 700 1.75rem/1.1 var(--display); margin: 0; text-wrap: balance; }
 footer .wrap { padding-block: 1.5rem 3rem; color: var(--muted); font-size: .9rem; display: grid; gap: .5rem; }
 footer p { margin: 0; }
 footer a { color: var(--lake); font-weight: 600; }
+
+/* Print: one bilingual A4 sheet, black on white, built from the same MENU data */
+#print { display: none; }
+@media print {
+  @page { size: A4; margin: 7mm 9mm; }
+  body { background: #fff; color: #111; font: 9pt/1.25 var(--body); }
+  body::before, header, nav, main, footer { display: none !important; }
+  #print { display: block; }
+  .pm-head { text-align: center; border-bottom: 1.5pt solid #111; padding-bottom: 2mm; margin-bottom: 1mm; }
+  .pm-head h1 { font: 800 21pt/1 var(--display); margin: 0; letter-spacing: -.01em; }
+  .pm-head p { margin: 1.2mm 0 0; font-size: 8.5pt; color: #444; }
+  .pm-cols { column-count: 2; column-gap: 8mm; }
+  .pm-sec { padding-top: 0; }
+  .pm-sec h2 { font: 700 11pt/1.1 var(--display); margin: 0; padding-top: 2.2mm; break-after: avoid; }
+  .pm-sec h2 small { font: 400 9pt var(--body); color: #555; }
+  .pm-sub { font-size: 7pt; color: #555; margin: .3mm 0 .5mm; break-after: avoid; }
+  .pm-it { display: flex; justify-content: space-between; gap: 3mm; padding: .8mm 0; border-bottom: .5pt solid #ccc; break-inside: avoid; }
+  .pm-n { font-weight: 600; }
+  .pm-n i { font-weight: 400; color: #555; }
+  .pm-i { font-size: 7.6pt; color: #444; }
+  .pm-p { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+  .pm-foot { margin-top: 2mm; padding-top: 1.5mm; border-top: .5pt solid #999; text-align: center; font-size: 7.5pt; color: #444; column-span: all; }
+}
 </style>
 
 <header>
@@ -98,6 +121,7 @@ footer a { color: var(--lake); font-weight: 600; }
     <p>Zall Herr, Tiranë · 9RWH+WVW · <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=41.3973716,19.8297054" target="_blank" rel="noopener"></a> · <a id="review" href="https://search.google.com/local/writereview?placeid=ChIJxbGSKYgzUBMRdCbvQyqJLyQ" target="_blank" rel="noopener"></a></p>
   </div>
 </footer>
+<div id="print"></div>
 
 <script>
 const T = {
@@ -196,6 +220,29 @@ function render(lang) {
         </div>`).join("")}
     </section>`).join("");
 }
+
+// Print sheet shows both languages at once, so it ignores the toggle.
+const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+const pprice = p => Array.isArray(p) ? `${p.join(" · ")} L` : p == null ? "—" : `${p} L`;
+document.getElementById("print").innerHTML = `
+  <div class="pm-head"><h1>Hoxha Byrek &amp; Pizza</h1><p>Zall Herr · rruga për në Bovillë / on the road to Lake Bovilla</p></div>
+  <div class="pm-cols">${MENU.map(s => `
+    <section class="pm-sec">
+      <h2>${s.sq}${same(s.sq, s.en) ? "" : ` <small>/ ${s.en}</small>`}</h2>
+      ${s.sub ? `<p class="pm-sub">${s.sub.sq} / ${s.sub.en}</p>` : ""}
+      ${Array.isArray(s.items[0].p) ? `<p class="pm-sub">Normale · Familjare / Regular · Family</p>` : ""}
+      ${s.flavours ? `<p class="pm-sub">${s.flavours.map(f => `${f[0]} / ${f[1]}`).join(", ")}</p>` : ""}
+      ${s.items.map(it => `
+        <div class="pm-it">
+          <div>
+            <div class="pm-n">${it.sq}${same(it.sq, it.en) ? "" : ` <i>/ ${it.en}</i>`}</div>
+            ${it.i ? `<div class="pm-i">${it.i.join(", ")} / ${it.i.map(x => ING[x] || x).join(", ")}</div>` : ""}
+          </div>
+          <div class="pm-p">${pprice(it.p)}</div>
+        </div>`).join("")}
+    </section>`).join("")}
+    <p class="pm-foot">Çmimet në lekë (L) · Prices in Albanian lek (L) · Menuja online / Online menu: emiljanohoxha.github.io/hoxha-byrek-pizza</p>
+  </div>`;
 
 const fromHash = location.hash.slice(1);
 let lang = T[fromHash] ? fromHash : ((navigator.language || "").toLowerCase().startsWith("sq") ? "sq" : "en");
