@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hoxha Byrek & Pizza Menu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Hoxha Byrek & Pizza, Zall Herr: byrek, pica, sanduiçe, hamburger, hot-dog dhe akullore në rrugën për në Bovillë.">
+<meta name="description" content="Hoxha Byrek & Pizza, Zall Herr: byrek, pica, hamburger, hot-dog dhe akullore në rrugën për në Bovillë.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -56,14 +56,16 @@ h2 { font: 700 1.75rem/1.1 var(--display); margin: 0; text-wrap: balance; }
 .sz { font-size: .75rem; font-weight: 500; color: var(--muted); text-align: right; }
 
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: 1.5rem; }
-@media (min-width: 560px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tile { display: grid; align-content: start; gap: .2rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; }
 .tile b { font: 700 1.05rem/1.2 var(--display); }
 .tile span { font-size: .875rem; font-weight: 600; color: var(--crust); }
 .tile:hover { border-color: var(--lake); }
 
-.item { display: flex; justify-content: space-between; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
-.item > div:first-child { min-width: 0; }
+.item { display: flex; align-items: flex-start; gap: .75rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.item .txt { flex: 1; min-width: 0; }
+.ic { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--chip); }
+.ic svg { width: 1.9rem; height: 1.9rem; }
 .name { font-weight: 600; margin: 0; }
 .ing { color: var(--muted); font-size: .875rem; margin: .15rem 0 0; }
 .prices { display: flex; flex-shrink: 0; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--crust); white-space: nowrap; }
@@ -80,36 +82,40 @@ footer a { color: var(--lake); font-weight: 600; }
 #print { display: none; }
 @media print {
   @page { size: A4; margin: 8mm 10mm; }
-  body { background: #fff; color: #16201f; font: 8.6pt/1.25 var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; color: #16201f; font: 9.6pt/1.26 var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body::before, header, nav, main, footer { display: none !important; }
   #print { display: block; }
-  .pm-head { position: relative; text-align: center; padding-top: 10mm; }
-  .pm-ridge { position: absolute; inset: 0 0 auto; width: 100%; height: 9mm; }
-  .pm-head h1 { font: 800 28pt/.95 var(--display); letter-spacing: .06em; text-transform: uppercase; margin: 0; }
-  .pm-kind { margin: 1.2mm 0 0; font: 700 9pt/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: #9e5414; }
-  .pm-place { margin: 1.8mm 0 0; font-size: 8.3pt; color: #55605e; }
+  .pm-head { position: relative; text-align: center; padding-top: 13mm; }
+  .pm-ridge { position: absolute; inset: 0 0 auto; width: 100%; height: 12mm; }
+  .pm-head h1 { font: 800 34pt/.95 var(--display); letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+  .pm-kind { margin: 1.6mm 0 0; font: 700 11pt/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: #9e5414; }
+  .pm-place { margin: 2.2mm 0 0; font-size: 9.5pt; color: #55605e; }
   .pm-head i, .pm-n i, .pm-sub i, .pm-i i, .pm-foot i, .pm-flav i { font-style: italic; font-weight: 400; color: #55605e; }
-  .pm-cols { column-count: 2; column-gap: 9mm; column-rule: .5pt solid #d5dcd9; margin-top: 2.5mm; }
+  .pm-cols { column-count: 2; column-gap: 9mm; column-rule: .5pt solid #d5dcd9; margin-top: 4mm; }
   .pm-sec { padding-top: 0; }
-  .pm-sec h2 { display: flex; align-items: baseline; gap: 1.8mm; font: 700 12pt/1.1 var(--display); color: #0e6b66; margin: 0; padding: 1.9mm 0 .4mm; border-bottom: .8pt solid #0e6b66; break-after: avoid; }
-  .pm-sec h2::before { content: ""; align-self: center; flex: none; width: 0; height: 0; border-left: 3.2pt solid transparent; border-right: 3.2pt solid transparent; border-bottom: 5.5pt solid #9e5414; }
-  .pm-sec h2 i { font: italic 400 8.5pt var(--body); color: #55605e; }
-  .pm-sub { font-size: 7.3pt; color: #55605e; margin: .8mm 0 .2mm; break-after: avoid; }
+  .pm-sec h2 { display: block; font: 700 14pt/1.1 var(--display); color: #0e6b66; margin: 0; padding: 2.6mm 0 .5mm; border-bottom: .8pt solid #0e6b66; break-after: avoid; }
+  .pm-sec h2::before { content: ""; display: inline-block; vertical-align: .12em; margin-right: 1.8mm; width: 0; height: 0; border-left: 3.2pt solid transparent; border-right: 3.2pt solid transparent; border-bottom: 5.5pt solid #9e5414; }
+  .pm-nw { white-space: nowrap; }
+  .pm-sec h2 i { font: italic 400 10pt var(--body); color: #55605e; }
+  .pm-sub { font-size: 8.4pt; color: #55605e; margin: 1mm 0 .4mm; break-after: avoid; }
   .pm-feature { background: #edf4f2; border-radius: 1.5mm; padding: 0 2.5mm 1.2mm; }
   .pm-feature h2 { border-bottom-color: #b9d3cd; }
-  .pm-it { padding: .45mm 0; break-inside: avoid; }
+  .pm-it { display: flex; align-items: flex-start; gap: 2.5mm; padding: .85mm 0; break-inside: avoid; }
+  .pm-ic { flex: none; width: 9mm; height: 9mm; }
+  .pm-ic svg { display: block; width: 100%; height: 100%; }
+  .pm-body { flex: 1; min-width: 0; }
   .pm-row { display: flex; align-items: baseline; gap: 1.5mm; }
   .pm-n { font-weight: 600; min-width: 0; }
   .pm-dots { flex: 1 1 4mm; border-bottom: 1pt dotted #aab5b2; transform: translateY(-1.2pt); }
   .pm-p { font-weight: 700; color: #9e5414; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .pm-i { font-size: 7.3pt; color: #3d4846; margin-top: .15mm; }
+  .pm-i { font-size: 8.1pt; color: #3d4846; margin-top: .15mm; }
   .pm-flav { display: flex; flex-wrap: wrap; gap: 1mm; margin: 1mm 0 .4mm; }
-  .pm-flav span { border: .6pt solid #0e6b66; border-radius: 3mm; padding: .15mm 1.8mm; font-size: 7.2pt; }
-  .pm-foot { display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin-top: 2mm; padding-top: 1.5mm; border-top: 1.2pt solid #16201f; font-size: 7.8pt; break-inside: avoid; }
+  .pm-flav span { border: .6pt solid #0e6b66; border-radius: 3mm; padding: .3mm 2mm; font-size: 8.4pt; }
+  .pm-foot { display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin-top: 3mm; padding-top: 2mm; border-top: 1.2pt solid #16201f; font-size: 8.8pt; break-inside: avoid; }
   .pm-foot p { margin: 0 0 .6mm; }
   .pm-qr { display: flex; align-items: center; gap: 2.5mm; }
   .pm-qr p { margin: 0; }
-  #pm-qr { width: 15mm; height: 15mm; flex: none; }
+  #pm-qr { width: 18mm; height: 18mm; flex: none; }
   #pm-qr svg { display: block; width: 100%; height: 100%; }
 }
 </style>
@@ -140,8 +146,8 @@ footer a { color: var(--lake); font-weight: 600; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const T = {
-  sq: { place: "Zall Herr · rruga për në Bovillë", tagline: "Byrek, pica, sanduiçe, hamburger dhe akullore. Merreni me vete për ecjen ose piknikun te liqeni, ose uluni në tarracë.", note: "Çmimet janë në lekë (L).", foot: "Kemi edhe ujë, pije dhe ushqimore për rrugën.", map: "Hap në Google Maps", review: "Na lini një vlerësim", reg: "Normale", fam: "Familjare", flav: "Shijet", from: "nga" },
-  en: { place: "Zall Herr · on the road to Lake Bovilla", tagline: "Byrek, pizza, sandwiches, burgers and ice cream. Take food to go for your hike or a picnic at the lake, or sit on our terrace.", note: "Prices are in Albanian lek (L).", foot: "We also sell water, drinks and groceries for the trip.", map: "Open in Google Maps", review: "Leave us a review", reg: "Regular", fam: "Family", flav: "Flavours", from: "from" }
+  sq: { place: "Zall Herr · rruga për në Bovillë", tagline: "Byrek, pica, hamburger, hot-dog dhe akullore. Merreni me vete për ecjen ose piknikun te liqeni, ose uluni në tarracë.", note: "Çmimet janë në lekë (L).", foot: "Kemi edhe ujë, pije dhe ushqimore për rrugën.", map: "Hap në Google Maps", review: "Na lini një vlerësim", reg: "Normale", fam: "Familjare", flav: "Shijet", from: "nga" },
+  en: { place: "Zall Herr · on the road to Lake Bovilla", tagline: "Byrek, pizza, burgers, hot dogs and ice cream. Take food to go for your hike or a picnic at the lake, or sit on our terrace.", note: "Prices are in Albanian lek (L).", foot: "We also sell water, drinks and groceries for the trip.", map: "Open in Google Maps", review: "Leave us a review", reg: "Regular", fam: "Family", flav: "Flavours", from: "from" }
 };
 
 // Ingredients are written once in Albanian; English is looked up here.
@@ -179,23 +185,6 @@ const MENU = [
     { sq: "4 Djathrat", en: "Four cheeses", i: ["salcë", "djathë pice", "gouda", "djathë i bardhë", "gorgonzola"], p: [450, 750] },
     { sq: "Mix", en: "Mix", i: ["salcë", "sallam", "djathë pice", "kërpudhë", "ullinj", "ton", "speca", "domate"], p: [550, 900] }
   ]},
-  { id: "sanduic", sq: "Sanduiç", en: "Sandwiches", sub: { sq: "Me brumë pice", en: "Made with our pizza dough" }, items: [
-    { sq: "Sanduiç Fshati", en: "Village", i: ["majonez", "domate", "speca", "kastravec", "ullinj", "djathë i bardhë"], p: 170 },
-    { sq: "Sanduiç Normale", en: "Classic", i: ["majonez", "djathë pice", "sallam", "domate", "kastravec", "ullinj"], p: 170 },
-    { sq: "Sanduiç Vegjetarian", en: "Vegetarian", i: ["majonez", "djathë pice", "ullinj", "kërpudhë", "speca", "domate"], p: 170 },
-    { sq: "Sanduiç Proshutë-Kërpudhë", en: "Ham & mushroom", i: ["majonez", "djathë pice", "proshutë", "kërpudhë"], p: 200 },
-    { sq: "Sanduiç Pikant", en: "Spicy", i: ["majonez", "djathë pice", "suxhuk kosove", "speca", "ullinj"], p: 200 },
-    { sq: "Sanduiç Ton", en: "Tuna", i: ["majonez", "djathë pice", "ton", "ullinj"], p: 200 },
-    { sq: "Sanduiç 4 Djathrat", en: "Four cheeses", i: ["majonez", "djathë pice", "gouda", "djathë i bardhë", "gorgonzola"], p: 200 },
-    { sq: "Sanduiç Ton-Kërpudhë", en: "Tuna & mushroom", i: ["majonez", "djathë pice", "ton", "kërpudhë"], p: 220 },
-    { sq: "Sanduiç La Crema", en: "La Crema", i: ["majonez", "djathë pice", "sallam", "suxhuk kosove", "kërpudhë"], p: 230 },
-    { sq: "Sanduiç Mix", en: "Mix", i: ["majonez", "sallam", "ullinj", "kërpudhë", "domate", "speca", "ton", "djathë pice"], p: 230 },
-    { sq: "Sanduiç sipas dëshirës", en: "Build your own", p: 230 }
-  ]},
-  { id: "kalcone", sq: "Kalcone", en: "Calzone", items: [
-    { sq: "Kalcone normale", en: "Calzone, regular", p: 300 },
-    { sq: "Kalcone ekstra", en: "Calzone, extra", p: 350 }
-  ]},
   { id: "burger", sq: "Hamburger & Hot-dog", en: "Burgers & hot dogs", items: [
     { sq: "Hamburger me fileto pule", en: "Chicken burger", i: ["fileto pule", "patate", "domate", "kastravec", "sallatë jeshile", "salcë kosi"], p: 100 },
     { sq: "Hamburger me qofte viçi", en: "Beef burger", i: ["qofte viçi", "patate", "domate", "kastravec", "sallatë jeshile", "salcë kosi"], p: 100 },
@@ -208,6 +197,43 @@ const MENU = [
 ];
 
 const price = v => v == null ? '<span class="p na">—</span>' : `<span class="p">${v} L</span>`;
+
+// Small drawn icons; a pizza's dots come from its own toppings, a byrek's stripe from its filling.
+const TOP = { "sallam": "#c43b2c", "proshutë": "#eba3a0", "kërpudhë": "#a89482", "ullinj": "#2b2b2b", "speca": "#3f9d43", "domate": "#e2462f", "ton": "#93a3ad", "suxhuk": "#7c2a1d", "gouda": "#f7d26a", "djathë i bardhë": "#fbf8ee", "gorgonzola": "#cfd6b8" };
+const DOTS = [[12, 11], [20, 11], [16, 15], [12.5, 18], [19.5, 18], [16, 23]];
+const BUN = "#e2a447";
+function icon(s, it) {
+  let g;
+  if (s.id === "pica") {
+    const tops = it.i.filter(x => TOP[x]);
+    g = `<path d="M5 9 L16 29 L27 9 Z" fill="${it.i.includes("pana") ? "#f6e7b8" : "#f1c24f"}"/>
+      <path d="M4 8.5 Q16 2.5 28 8.5 L27 10.8 Q16 5 5 10.8 Z" fill="#c9853a"/>
+      ${tops.length ? DOTS.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${TOP[tops[k % tops.length]]}"/>`).join("") : ""}`;
+  } else if (s.id === "byrek") {
+    const fill = /spinaq/.test(it.sq) ? "#4f8f3a" : /qepë/.test(it.sq) ? "#d9502f" : "#fbf6e6";
+    g = `<path d="M4 25 L16 6 L28 25 Z" fill="#e8b25a" stroke="#b07020" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M8.6 19.5 H23.4 M11.9 14 H20.1" stroke="#c48a34" stroke-width="1"/>
+      <rect x="7.5" y="21.8" width="17" height="2.2" rx="1.1" fill="${fill}"/>`;
+  } else if (/hot/i.test(it.sq)) {
+    g = `<rect x="3" y="12.5" width="26" height="9" rx="4.5" fill="${BUN}"/>
+      <rect x="2" y="14" width="28" height="5" rx="2.5" fill="#d9774e"/>
+      <path d="M6 16.5 l2.5 -1.4 l2.5 1.4 l2.5 -1.4 l2.5 1.4 l2.5 -1.4 l2.5 1.4 l2.5 -1.4 l2.5 1.4" stroke="#f4c430" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+      <path d="M4 19 H28 Q28 23.5 24 23.5 H8 Q4 23.5 4 19 Z" fill="#d6963c"/>`;
+  } else if (s.id === "burger") {
+    const patty = it.i.includes("qofte viçi") ? "#6a3a22" : "#d79a4e";
+    g = `<path d="M6 15 Q6 6 16 6 Q26 6 26 15 Z" fill="${BUN}"/>
+      <circle cx="12" cy="10" r=".8" fill="#fff3d6"/><circle cx="17" cy="8.8" r=".8" fill="#fff3d6"/><circle cx="21" cy="11" r=".8" fill="#fff3d6"/>
+      <path d="M5.5 16.3 q2.6 -1.8 5.2 0 t5.2 0 t5.2 0 t5.2 0" stroke="#4caf50" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="6" y="17.4" width="20" height="1.8" fill="#e2462f"/>
+      <rect x="5.5" y="19.2" width="21" height="3.6" rx="1.8" fill="${patty}"/>
+      <path d="M6 23 H26 V24.5 Q26 27 23.5 27 H8.5 Q6 27 6 24.5 Z" fill="${BUN}"/>`;
+  } else {
+    g = `<circle cx="12" cy="12.5" r="4.6" fill="#f5e9c8"/><circle cx="20" cy="12.5" r="4.6" fill="#f08aa4"/><circle cx="16" cy="8.5" r="4.6" fill="#6b3e26"/>
+      <path d="M7 15 H25 L22.5 27 H9.5 Z" fill="#0e6b66"/>
+      <rect x="6" y="14" width="20" height="2.4" rx="1.2" fill="#13857e"/>`;
+  }
+  return `<svg viewBox="0 0 32 32" aria-hidden="true">${g}</svg>`;
+}
 
 function render(lang) {
   const t = T[lang];
@@ -225,7 +251,8 @@ function render(lang) {
       ${s.flavours ? `<ul class="flavours" aria-label="${t.flav}">${s.flavours.map(f => `<li>${lang === "sq" ? f[0] : f[1]}</li>`).join("")}</ul>` : ""}
       ${s.items.map(it => `
         <div class="item">
-          <div>
+          <span class="ic">${icon(s, it)}</span>
+          <div class="txt">
             <p class="name">${it[lang]}</p>
             ${it.i ? `<p class="ing">${it.i.map(x => lang === "sq" ? x : (ING[x] || x)).join(", ")}</p>` : ""}
           </div>
@@ -254,14 +281,17 @@ document.getElementById("print").innerHTML = `
   </div>
   <div class="pm-cols">${MENU.map((s, n) => `
     <section class="pm-sec${n === 0 ? " pm-feature" : ""}">
-      <h2>${s.sq}${same(s.sq, s.en) ? "" : ` <i>/ ${s.en}</i>`}</h2>
+      <h2><span class="pm-nw">${s.sq}</span>${same(s.sq, s.en) ? "" : ` <i>/ ${s.en}</i>`}</h2>
       ${s.sub ? `<p class="pm-sub">${s.sub.sq} <i>/ ${s.sub.en}</i></p>` : ""}
       ${Array.isArray(s.items[0].p) ? `<p class="pm-sub">Normale · Familjare <i>/ Regular · Family</i></p>` : ""}
       ${s.flavours ? `<div class="pm-flav">${s.flavours.map(f => `<span>${f[0]} <i>/ ${f[1]}</i></span>`).join("")}</div>` : ""}
       ${s.items.map(it => `
         <div class="pm-it">
-          <div class="pm-row"><span class="pm-n">${it.sq}${same(it.sq, it.en) ? "" : ` <i>/ ${it.en}</i>`}</span><span class="pm-dots"></span><span class="pm-p">${pprice(it.p)}</span></div>
-          ${it.i ? `<div class="pm-i">${it.i.join(", ")} <i>/ ${it.i.map(x => ING[x] || x).join(", ")}</i></div>` : ""}
+          <span class="pm-ic">${icon(s, it)}</span>
+          <div class="pm-body">
+            <div class="pm-row"><span class="pm-n">${it.sq}${same(it.sq, it.en) ? "" : ` <i>/ ${it.en}</i>`}</span><span class="pm-dots"></span><span class="pm-p">${pprice(it.p)}</span></div>
+            ${it.i ? `<div class="pm-i">${it.i.join(", ")} <i>/ ${it.i.map(x => ING[x] || x).join(", ")}</i></div>` : ""}
+          </div>
         </div>`).join("")}
     </section>`).join("")}
   </div>
