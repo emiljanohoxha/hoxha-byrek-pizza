@@ -6,7 +6,7 @@
 <meta name="description" content="Hoxha Byrek & Pizza, Zall Herr: byrek, pica, hamburger, hot-dog dhe akullore në rrugën për në Bovillë.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Alfa+Slab+One&display=swap">
 <style>
 /* Layout: one narrow takeaway-card column, sticky section chips, name + price rows (lake teal for place, oven crust for prices) */
 :root {
@@ -87,7 +87,11 @@ footer a { color: var(--lake); font-weight: 600; }
   #print { display: block; }
   .pm-head { position: relative; text-align: center; padding-top: 13mm; }
   .pm-ridge { position: absolute; inset: 0 0 auto; width: 100%; height: 12mm; }
-  .pm-head h1 { font: 800 34pt/.95 var(--display); letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+  /* Wordmark: slab letters like a roadside sign, the O is a pizza, a warm offset shadow like oven glow */
+  .pm-head h1 { font: 400 44pt/1 "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif; letter-spacing: .05em; color: #16201f; text-shadow: .055em .055em 0 #d9934a; margin: 0; }
+  .pm-o { display: inline-block; width: .74em; height: .74em; margin: 0 .03em; vertical-align: -.02em; filter: drop-shadow(.055em .055em 0 #d9934a); }
+  .pm-o svg { display: block; width: 100%; height: 100%; }
+  .pm-kind::before, .pm-kind::after { content: ""; display: inline-block; width: 0; height: 0; border-left: 3pt solid transparent; border-right: 3pt solid transparent; border-bottom: 5pt solid #0e6b66; margin: 0 2.4mm; vertical-align: .05em; }
   .pm-kind { margin: 1.6mm 0 0; font: 700 11pt/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: #9e5414; }
   .pm-place { margin: 2.2mm 0 0; font-size: 9.5pt; color: #55605e; }
   .pm-head i, .pm-n i, .pm-sub i, .pm-i i, .pm-foot i, .pm-flav i { font-style: italic; font-weight: 400; color: #55605e; }
@@ -248,6 +252,10 @@ const REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJxbGS
 const norm = x => x.toLowerCase().replace(/-/g, " ");
 const same = (sq, en) => norm(sq) === norm(en) || norm(sq).endsWith(" " + norm(en));
 const pprice = p => Array.isArray(p) ? `${p.join(" · ")} L` : p == null ? "—" : `${p} L`;
+const PIZZA = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#c9853a"/><circle cx="20" cy="20" r="15.6" fill="#e2462f"/><circle cx="20" cy="20" r="14.4" fill="#f1c24f"/>
+  <path d="M20 5.6 V34.4 M7.5 12.8 L32.5 27.2 M7.5 27.2 L32.5 12.8" stroke="#d9a03a" stroke-width="1"/>
+  ${[[20, 11], [28, 16], [27, 25], [20, 29], [12, 24], [13, 15]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.8" fill="#c43b2c"/>`).join("")}
+  <circle cx="20" cy="20" r="2.2" fill="#3f9d43"/></svg>`;
 const RIDGE = "0 36 30 26 48 31 78 16 98 24 122 12 146 24 164 19 200 4 236 19 254 24 278 12 302 24 322 16 352 31 370 26 400 36";
 document.getElementById("print").innerHTML = `
   <div class="pm-head">
@@ -255,7 +263,7 @@ document.getElementById("print").innerHTML = `
       <polygon points="0 40 ${RIDGE} 400 40" fill="#edf4f2"/>
       <polyline points="${RIDGE}" fill="none" stroke="#0e6b66" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
     </svg>
-    <h1>Hoxha</h1>
+    <h1 aria-label="Hoxha">H<span class="pm-o" aria-hidden="true">${PIZZA}</span>XHA</h1>
     <p class="pm-kind">Byrek &amp; Pizza</p>
     <p class="pm-place">Zall Herr · rruga për në Bovillë <i>/ on the road to Lake Bovilla</i></p>
   </div>
